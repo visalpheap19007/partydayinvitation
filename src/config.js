@@ -1,9 +1,11 @@
 // ============================================================
 //  EDIT EVERYTHING HERE — names, date, venue, text, photos, links
 //  Put your own photos in /public/img and update the paths below.
+//  Lines marked  ⚠ CHECK  were filled from your printed card – please verify.
 // ============================================================
 
-export const WEDDING_DATE = "2026-11-18T09:00:00+07:00";
+// ⚠ CHECK: taken from the card (Saturday 26 Dec 2026, 5:00 PM). It was 18 Nov 2026 before.
+export const WEDDING_DATE = "2026-12-26T17:00:00+07:00";
 
 export const music = {
   src: "/audio/music.mp3", // replace with your own song (mp3) in /public/audio
@@ -43,17 +45,32 @@ export const images = {
 
 export const contacts = {
   telegram: "https://t.me/en_sunsythareak",
+  // ⚠ CHECK: this is a phone link. For Messenger use https://m.me/YOUR_USERNAME
   messenger: "tel:+855977682001",
   facebook: "https://www.facebook.com/share/1BoNruVmV4/",
 };
 
-export const mapUrl = "https://maps.app.goo.gl/3pJeV8KAhoNArMLh6?g_st=ac";
+// ⚠ CHECK: this link was for the old venue (Battambang). Paste the Google Maps link of the Svay Rieng hall.
+export const mapUrl = "https://maps.app.goo.gl/qvHLyukU8W3D3KBV6";  
 
+// English block of the hero (same text in both languages, like the printed card).
+// LEFT side of the card = groom (កូនប្រុស), RIGHT side = bride (កូនស្រី).
+const heroEnglish = {
+  enTitle: ["The Party Day", "Invitation"],
+  enLine1: "Cordially request the honor of your presence",
+  enLine2: "on the auspicious occasion of the wedding ceremony of our children",
+  enGroom: "En Sunsythareak",
+  enBride: "Thorn Saravady",
+  enDate: "On Saturday 26th December 2026 at 5:00 PM",
+  enVenue: "At the Kuch Svay Prey Wedding Hall, Krong Svay Rieng, Svay Rieng Province.",
+  enNote: "Please see map · Thank you",
+};
 
 export const content = {
   km: {
     langLabel: "ខ្មែរ / EN",
-    title: "សិរីសួស្តីអាពាហ៍ពិពាហ៍",
+    // ⚠ CHECK: heading as printed on the card
+    title: "សិរីសួស្តីពិធីកាត់ចំណងដៃ",
     tapSeal: "ចុចត្រាបើកលិខិតអញ្ជើញ",
     invitePre: "សូមគោរពអញ្ជើញ",
     guestLabel: "ឈ្មោះភ្ញៀវ",
@@ -61,44 +78,63 @@ export const content = {
     musicOn: "បិទតន្ត្រី",
     musicOff: "បើកតន្ត្រី",
     hero: {
-    groomParents: ["លោក សុន ម៉ៅ", "លោកស្រី ពៅ ដារី"],
-    brideParents: ["លោក អ៊ុន ប៊ុនថេន", "លោកស្រី កើត​ របៀប"],
-    honor: "យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញ",
-    guests: "សម្តេច ឯកឧត្តម លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា និងប្រិយមិត្ត អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តី ជ័យមង្គល ក្នុងពិធីអាពាហ៍ពិពាហ៍កូនប្រុស កូនស្រីរបស់យើងខ្ញុំ",
-    groomLabel: "កូនស្រីនាម",
-    brideLabel: "កូនប្រុសនាម",
-    eventPre: "ដែលនឹងប្រព្រឹត្តទៅនៅ",
-  },
-    brideName: "អុិន ​សុនស៊ីថារក្ស",
-    groomName: "ថន ​សារ៉ាវឌី",
+      groomParents: [
+        { role: "លោក", name: "សុន ម៉ៅ" },
+        { role: "អ្នកស្រី", name: "ពៅ ដារី" },
+      ],
+      brideParents: [
+        { role: "លោក", name: "អ៊ុន ប៊ុនថន" },
+        { role: "អ្នកស្រី", name: "កើត របៀប" },
+      ],
+      honor: "មានកិត្តិយសសូមគោរពអញ្ជើញ",
+      guests:
+        "ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា និងប្រិយមិត្តអញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យសិរីសួស្តី ជ័យមង្គលក្នុងពិធីកាត់ចំណងដៃ កូនប្រុស-ស្រី របស់យើងខ្ញុំ។",
+      groomLabel: "កូនប្រុសនាម",
+      brideLabel: "កូនស្រីនាម",
+      eventPre: "ពិសារភោជអាហារប្រព្រឹត្តទៅ ថ្ងៃសៅរ៍ ៤រោច ខែមិគសិរ ឆ្នាំមមី អដ្ឋស័ក ព.ស. ២៥៧០",
+      ...heroEnglish,
+    },
+    // groom = LEFT, bride = RIGHT (fixed: these two were swapped before)
+    groomName: "អុិន សុនស៊ីថារក្ស",
+    brideName: "ថន សារ៉ាវឌី",
     heroAlt: "គូស្វាមីភរិយា",
     invite: "សូមគោរពអញ្ជើញចូលរួមពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ",
-    dateLine: "ថ្ងៃពុធ ទី១៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦",
+    // shown in the hero under eventPre
+    dateLine: "ត្រូវនឹងថ្ងៃទី២៦ ខែធ្នូ ឆ្នាំ២០២៦ វេលាម៉ោង ៥:០០ នាទីល្ងាច",
     countdownTitle: "រាប់ថយក្រោយ",
     units: ["ថ្ងៃ", "ម៉ោង", "នាទី", "វិនាទី"],
     wordsTitle: "ពាក្យពេចន៍",
+    // ⚠ CHECK: Khmer text read from your reference image – please proofread
+    wordsBlocks: [
+      {
+        title: "សេចក្តីថ្លែងអំណរគុណ",
+        body: "យើងខ្ញុំសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះការអញ្ជើញចូលរួម ជាភ្ញៀវកិត្តិយសក្នុងកម្មវិធីរបស់យើងខ្ញុំ ។ សូមគោរពជូនពរដល់ ឯកឧត្តម លោកជំទាវ លោកអ្នកឧកញ៉ា អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា និងភ្ញៀវកិត្តិយសទាំងអស់ សូមប្រកបតែភាពសុខដុមចម្រុងចម្រើននិងសុភមង្គលក្នុងក្រុមគ្រួសារជានិច្ចនិរន្តរ៍ ។",
+      },
+      {
+        title: "លិខិតសូមអភ័យទោស",
+        body: "យើងខ្ញុំសូមអភ័យទោសក្នុងករណីពុំបានជូនសំបុត្រអញ្ជើញដោយផ្ទាល់ៗ សូមឯកឧត្តម លោកជំទាវ លោកអ្នកឧកញ៉ា អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាងកញ្ញា អញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយសក្នុងកម្មវិធីរបស់យើងខ្ញុំ ដោយមេត្រីភាព ។",
+      },
+    ],
     words: [
       "ជាមួយនឹងក្តីរីករាយ និងក្តីស្រលាញ់ យើងខ្ញុំសូមគោរពអញ្ជើញលោក លោកស្រី អ្នកនាង កញ្ញា ចូលរួមជាភ្ញៀវកិត្តិយស ក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ។",
       "វត្តមានរបស់លោកអ្នក គឺជាអំណោយដ៏មានតម្លៃបំផុតសម្រាប់យើងខ្ញុំ។",
     ],
     venueTitle: "ទីកន្លែង និងកាលវិភាគ",
-    venueName: "វិមានប្រសិទ្ធពរ",
-    venueAddress: "វិមានប្រសិទ្ធពរ មានអាស័យដ្ឋានផ្លូវលេខ ៧០០ ភូមិច្រាបវាល ឃុំអន្លង់វិល ស្រុកសង្កែ ខេត្តបាត់ដំបង​ ចម្ងាយ២០០​ ម៉ែត្រពីរង្វង់មូលព្រាបសរ",
+    // ⚠ CHECK spelling of the venue name against the card
+    venueName: "សួនទឹកគជ់ស្វាយព្រៃ",
+    venueAddress: "ស្ថិតនៅសួនទឹកគជ់ស្វាយព្រៃ ក្រុងស្វាយរៀង ខេត្តស្វាយរៀង ដោយមេត្រីភាព។ សូមអរគុណ!",
     mapLabel: "មើលផែនទី",
-    schedule: [
-      { time: "០៧:០០​ ព្រឹក", label: "ពិធីហែរក្បួនកូនកំលោះ" },
-      { time: "០៩:០០ ព្រឹក", label: "ពិធីប្រគល់កូន" },
-      { time: "១១:៣០ ថ្ងៃត្រង់", label: "ពិធីជប់លៀងអាហារថ្ងៃត្រង់" },
-      { time: "១៨:០០​ ល្ងាច", label: "ពិធីជប់លៀងពេលល្ងាច" },
-    ],
+    // ⚠ CHECK: the old schedule belonged to the previous event; only the time on your card is kept.
+    schedule: [{ time: "០៥:០០ ល្ងាច", label: "ពិសារភោជអាហារ" }],
     galleryTitle: "រូបភាពអនុស្សាវរីយ៍",
     contactTitle: "ទំនាក់ទំនង",
     thanks: "សូមអរគុណ",
     footer: "ដោយក្តីស្រលាញ់",
   },
+
   en: {
     langLabel: "ខ្មែរ / EN",
-    title: "Wedding Invitation",
+    title: "The Party Day Invitation",
     tapSeal: "Tap the seal to open",
     invitePre: "You are warmly invited",
     guestLabel: "Guest name",
@@ -106,36 +142,49 @@ export const content = {
     musicOn: "Mute music",
     musicOff: "Play music",
     hero: {
-    groomParents: ["Mr. Sun Mao", "Mrs. Pov Dary"],
-    brideParents: ["Mr. Un Bunthen", "Mrs. Keut Robieb"],
-    honor: "We have the honour to invite",
-    guests: "Distinguished guests, family and friends, to join us as honoured guests and bless the wedding ceremony of our son and daughter.",
-    groomLabel: "Daughter",
-    brideLabel: "Son",
-    eventPre: "The ceremony will take place on",
-  },
-    brideName: "Sunsythareak",
-    groomName: "Thorn Saravady",
+      groomParents: [
+        { role: "Mr.", name: "Sun Mao" },
+        { role: "Mrs.", name: "Pov Dary" },
+      ],
+      brideParents: [
+        { role: "Mr.", name: "Un Bunthen" },
+        { role: "Mrs.", name: "Keut Robieb" },
+      ],
+      honor: "We have the honour to invite",
+      guests:
+        "Distinguished guests, family and friends, to join us as honoured guests and bless the wedding ceremony of our son and daughter.",
+      groomLabel: "Son",
+      brideLabel: "Daughter",
+      eventPre: "The celebration dinner will take place on",
+      ...heroEnglish,
+    },
+    groomName: "En Sunsythareak",
+    brideName: "Thorn Saravady",
     heroAlt: "The couple",
     invite: "You are warmly invited to celebrate our wedding",
-    dateLine: "Wednesday, 18 November 2026",
+    dateLine: "Saturday, 26 December 2026 at 5:00 PM",
     countdownTitle: "Countdown",
     units: ["Days", "Hours", "Minutes", "Seconds"],
     wordsTitle: "Our Words",
+    wordsBlocks: [
+      {
+        title: "Words of Thanks",
+        body: "We extend our deepest gratitude for your kind acceptance of our invitation to join us as honoured guests at our event. We respectfully wish Their Excellencies, distinguished ladies and gentlemen, and all our honoured guests lasting harmony, prosperity and happiness within your families.",
+      },
+      {
+        title: "Letter of Apology",
+        body: "We sincerely apologise for not having been able to deliver the invitation to you in person. We warmly invite Their Excellencies, distinguished ladies and gentlemen to join us as guests of honour at our event, with friendship and goodwill.",
+      },
+    ],
     words: [
       "With joy and love in our hearts, we cordially invite you to share in the celebration of our wedding day.",
       "Your presence is the most precious gift we could ask for.",
     ],
     venueTitle: "Venue & Schedule",
-    venueName: "Vimean Prasith Por",
-    venueAddress: "Prasith Por Villa (Vimean Prasith Por), Street 700, Chrab Veal Village, Anlong Vil Commune, Sangkae District, Battambang Province (200 meters from the White Dove Roundabout).",
+    venueName: "Kuch Svay Prey Wedding Hall",
+    venueAddress: "Kuch Svay Prey Wedding Hall, Krong Svay Rieng, Svay Rieng Province.",
     mapLabel: "View on map",
-    schedule: [
-      { time: "07:00", label: "Groom's procession" },
-      { time: "09:00", label: "Monk blessing" },
-      { time: "11:00", label: "Baisei ceremony" },
-      { time: "18:00", label: "Reception dinner" },
-    ],
+    schedule: [{ time: "05:00 PM", label: "Dinner reception" }],
     galleryTitle: "Gallery",
     contactTitle: "Contact",
     thanks: "Thank you",

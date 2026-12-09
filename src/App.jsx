@@ -4,6 +4,19 @@ import { WEDDING_DATE, images, contacts, mapUrl, content, music } from "./config
 const KIT = "/kit/elements";
 const TEX = "/kit/textures";
 
+import { Fragment } from "react";
+
+const Flourish = ({ flip }) => (
+  <svg className="w-flo" viewBox="0 0 120 40" aria-hidden="true">
+    <g transform={flip ? "translate(120 0) scale(-1 1)" : undefined}>
+      <path d="M4 29 C26 33 48 27 64 17 C75 10 89 10 95 18 C100 25 93 32 86 29 C81 27 82 21 87 21"
+            fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M50 24 C56 11 71 4 88 7 C82 16 68 24 50 24 Z" fill="currentColor" />
+      <path d="M4 29 C14 24 24 22 36 23 C26 28 14 30 4 29 Z" fill="currentColor" />
+    </g>
+  </svg>
+);
+
 const KH_DIGITS = ["០", "១", "២", "៣", "៤", "៥", "៦", "៧", "៨", "៩"];
 const toKhmer = (n) =>
   String(n)
@@ -549,146 +562,154 @@ function Gallery({ items, onOpen, num, hint }) {
       </header>
 
       <main id="top">
-        {/* HERO */}
-        <section className="hero">
-          <img src={images.hero} alt={t.heroAlt} className="hero-img" />
-          <div className="hero-shade" />
+{/* HERO – blush floral card (background comes from CSS: hero-bg-top / mid / bottom) */}
+<section className="hero" id="top">
+  <div className="hero-wash" aria-hidden="true" />
 
-          <div className="hero-frame" aria-hidden="true">
-            {["tl", "tr", "bl", "br"].map((c) => (
-              <img key={c} src={`${KIT}/corner.svg`} alt="" className={`hc hc-${c}`} />
-            ))}
-          </div>
+  <div className="sparks" aria-hidden="true">
+    {SPARKS.map(([x, y, s, d], i) => (
+      <i key={i} style={{ left: `${x}%`, top: `${y}%`, "--s": `${s}px`, "--d": `${d}s` }} />
+    ))}
+  </div>
 
-          <div className="sparks" aria-hidden="true">
-            {SPARKS.map(([x, y, s, d], i) => (
-              <i key={i} style={{ left: `${x}%`, top: `${y}%`, "--s": `${s}px`, "--d": `${d}s` }} />
-            ))}
-          </div>
+  <img src={`${KIT}/butterfly.svg`} alt="" className="fly fly-1" aria-hidden="true" />
+  <img src={`${KIT}/butterfly.svg`} alt="" className="fly fly-2" aria-hidden="true" />
 
-          <img src={`${KIT}/butterfly.svg`} alt="" className="fly fly-1" aria-hidden="true" />
-          <img src={`${KIT}/butterfly.svg`} alt="" className="fly fly-2" aria-hidden="true" />
+  <div className="hero-text">
+    {/* title */}
+    <div className="hh-title h-in" style={{ "--i": 0 }}>
+      {/* <img src={`${KIT}/crest.svg`} alt="" className="hh-orn" aria-hidden="true" /> */}
+      <h1 className="hh-h1 gold-deep">{t.title}</h1>
+    </div>
 
-          <div className="hero-text">
-            <div className="hh-title h-in" style={{ "--i": 0 }}>
-              <img src={`${KIT}/crest.svg`} alt="" className="hh-orn" aria-hidden="true" />
-              <h1 className="hh-h1 gold-bright">{t.title}</h1>
-              <img src={`${KIT}/divider.svg`} alt="" className="hh-div" aria-hidden="true" />
-            </div>
+    {/* parents – two columns, role small + name bold */}
+    <div className="hh-parents h-in" style={{ "--i": 1 }}>
+      {[t.hero.groomParents, t.hero.brideParents].map((col, i) => (
+        <div key={i}>
+          {col.map((p) => (
+            <p key={p.role}><span>{p.role}</span> <b>{p.name}</b></p>
+          ))}
+        </div>
+      ))}
+    </div>
 
-            <div className="hh-parents h-in" style={{ "--i": 1 }}>
-              <div>{t.hero.groomParents.map((p) => <p key={p}>{p}</p>)}</div>
-              <div>{t.hero.brideParents.map((p) => <p key={p}>{p}</p>)}</div>
-            </div>
+    <p className="hh-honor gold-deep h-in" style={{ "--i": 2 }}>{t.hero.honor}</p>
+    <p className="hh-guests h-in" style={{ "--i": 3 }}>{t.hero.guests}</p>
 
-            <p className="hh-honor gold-bright h-in" style={{ "--i": 2 }}>{t.hero.honor}</p>
-            <p className="hh-guests h-in" style={{ "--i": 3 }}>{t.hero.guests}</p>
+    {/* couple: groom | illustration | bride */}
+    <div className="hh-couple h-in" style={{ "--i": 10 }}>
+      <div className="hh-side">
+        <span>{t.hero.groomLabel}</span>
+        <b className="gold-deep " >{t.groomName}</b>
+      </div>
+      <div className="mono">
+        <img src={`${KIT}/couple.png`} alt="" aria-hidden="true" />
+      </div>
+      <div className="hh-side">
+        <span>{t.hero.brideLabel}</span>
+        <b className="gold-deep" >{t.brideName}</b>
+      </div>
+    </div>
 
-            <div className="mono h-in" style={{ "--i": 4 }}>
-              <svg className="mono-ring" viewBox="0 0 100 100" aria-hidden="true">
-                <defs>
-                  <linearGradient id="heroGold" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#f7e3a1" />
-                    <stop offset=".5" stopColor="#c8963a" />
-                    <stop offset="1" stopColor="#fff0b8" />
-                  </linearGradient>
-                </defs>
-                <circle cx="50" cy="50" r="47.5" fill="none" stroke="url(#heroGold)" strokeWidth="1" />
-                <circle cx="50" cy="50" r="43" fill="none" stroke="url(#heroGold)" strokeWidth="2.4" strokeDasharray="0.8 3.4" strokeLinecap="round" />
-              </svg>
-              <img src={`${KIT}/crest.svg`} alt="" aria-hidden="true" />
-            </div>
+    {/* event paragraph (Khmer) */}
+    <p className="hh-event h-in" style={{ "--i": 5 }}>
+      {t.hero.eventPre}
+      <br />
+      <strong>{t.dateLine}</strong>
+      <br />
+      {t.venueAddress}
+    </p>
 
-            <div className="hh-names h-in" style={{ "--i": 5 }}>
-              <div>
-                <span>{t.hero.brideLabel}</span>
-                <b className="gold-bright">{t.brideName}</b>
-              </div>
-              <div>
-                <span>{t.hero.groomLabel}</span>
-                
-                <b className="gold-bright">{t.groomName}</b>
-              </div>
-            </div>
+    <img src={`${KIT}/divider.svg`} alt="" className="hh-div h-in" style={{ "--i": 6 }} aria-hidden="true" />
 
-            <p className="hh-event h-in" style={{ "--i": 6 }}>
-              {t.hero.eventPre}
-              <br />
-              {t.dateLine}
-              <br />
-              {t.venueAddress}
-            </p>
+    {/* English block */}
+    <div className="hh-en h-in" style={{ "--i": 7 }}>
+      <h2 className="hh-en-title gold-deep">
+        {t.hero.enTitle[0]}<br />{t.hero.enTitle[1]}
+      </h2>
+      <p className="hh-caps">{t.hero.enLine1}</p>
+      <p className="hh-caps">{t.hero.enLine2}</p>
+      <div className="hh-en-names gold-deep">
+        <p>{t.hero.enGroom}</p>
+        <p>&amp; {t.hero.enBride}</p>
+      </div>
+      <p className="hh-caps hh-caps-big">{t.hero.enDate}</p>
+      <p className="hh-caps">{t.hero.enVenue}</p>
+      <p className="hh-caps hh-caps-sm">{t.hero.enNote}</p>
+    </div>
 
-            <a href="#invite" className="scroll-cue h-in" style={{ "--i": 7 }} aria-label="Scroll">
-              <span />
-            </a>
-          </div>
-        </section>
+    <a href="#invite" className="scroll-cue h-in" style={{ "--i": 8 }} aria-label="Scroll"><span /></a>
+  </div>
+</section>
 
-        {/* INVITE + COUNTDOWN — cream paper card */}
-        <section id="invite" className="band olive-band">
-          <div className="card paper reveal" style={{ backgroundImage: `url(${TEX}/paper-cream.webp)` }}>
-            <Corners />
-            {guest.trim() && (
-              <p className="guest-line">
-                {t.invitePre} <b>{guest.trim()}</b>
-              </p>
-            )}
-            <p className="invite">{t.invite}</p>
-            <Divider />
-            <h2 className="h2">{t.countdownTitle}</h2>
-            <Countdown t={t} lang={lang} />
-            <p className="card-date">{t.dateLine}</p>
-          </div>
-        </section>
+{/* INVITE + COUNTDOWN — cream paper card */}
+<section id="invite" className="invite-sec">
+  <div className="invite-wash" aria-hidden="true" />
 
-        {/* WORDS */}
-        <section id="words" className="band cream-band" style={{ backgroundImage: `url(${TEX}/paper-cream.webp)` }}>
-          <div className="words-grid">
-            <div className="words-photos reveal">
-              <img src={images.words} alt="" className="ph ph-a" />
-              <img src={images.cozy} alt="" className="ph ph-b" />
-            </div>
-            <div className="words-copy reveal">
-              <h2 className="h2">{t.wordsTitle}</h2>
-              <img src={`${KIT}/divider.svg`} alt="" className="divider left" aria-hidden="true" />
-              {t.words.map((w, i) => (
-                <p key={i}>{w}</p>
-              ))}
-              <div className="signoff">
-                {t.brideName} <img src={`${KIT}/butterfly.svg`} alt="&" className="butterfly sm" /> {t.groomName}
-              </div>
-            </div>
-          </div>
-        </section>
+  <div className="card paper reveal" style={{ backgroundImage: `url(${TEX}/paper-cream.webp)` }}>
+    <Corners />
+    {guest.trim() && (
+      <p className="guest-line">
+        {t.invitePre} <b>{guest.trim()}</b>
+      </p>
+    )}
+    <p className="invite">{t.invite}</p>
+    <Divider />
+    <h2 className="h2">{t.countdownTitle}</h2>
+    <Countdown t={t} lang={lang} />
+    <p className="card-date">{t.dateLine}</p>
+  </div>
+</section>
 
-        {/* VENUE */}
-        <section id="venue" className="venue">
-          <img src={images.pond} alt="" className="venue-bg" />
-          <div className="venue-shade" />
-          <div className="card paper venue-card reveal" style={{ backgroundImage: `url(${TEX}/paper-cream.webp)` }}>
-            <Corners />
-            <img src={`${KIT}/crest.svg`} alt="" className="card-crest" aria-hidden="true" />
-            <h2 className="h2">{t.venueTitle}</h2>
-            <h3 className="venue-name">{t.venueName}</h3>
-            <p className="venue-addr">{t.venueAddress}</p>
-            <Divider />
-            <ul className="schedule">
-              {t.schedule.map((s, i) => (
-                <li key={i}>
-                  <b>{s.time}</b>
-                  <span>{s.label}</span>
-                </li>
-              ))}
-            </ul>
-            <a className="btn dark" href={mapUrl} target="_blank" rel="noreferrer">
-              {t.mapLabel}
-            </a>
-          </div>
-        </section>
+{/* WORDS */}
+<section id="words" className="words">
+  <div className="words-wash" aria-hidden="true" />
+  <div className="words-inner">
+    {t.wordsBlocks.map((b, i) => (
+      <Fragment key={i}>
+        {i > 0 && <img src={`${KIT}/divider.svg`} alt="" className="w-div reveal" aria-hidden="true" />}
+        <h2 className="w-title reveal">
+          <Flourish />
+          <span className="gold-deep" style={{fontSize:"18px"}}>{b.title}</span>
+          <Flourish flip />
+        </h2>
+        <p className="w-body reveal">{b.body}</p>
+      </Fragment>
+    ))}
+  </div>
+</section>
+
+{/* VENUE */}
+<section id="venue" className="venue">
+  <div className="venue-wash" aria-hidden="true" />
+
+  <div
+    className="card paper venue-card reveal"
+    style={{ backgroundImage: `url(${TEX}/paper-cream.webp)` }}
+  >
+    <Corners />
+    <img src={`${KIT}/crest.svg`} alt="" className="card-crest" aria-hidden="true" />
+    <h2 className="h2">{t.venueTitle}</h2>
+    <h3 className="venue-name">{t.venueName}</h3>
+    <p className="venue-addr">{t.venueAddress}</p>
+    <Divider />
+    <ul className="schedule">
+      {t.schedule.map((s, i) => (
+        <li key={i}>
+          <b>{s.time}</b>
+          <span>{s.label}</span>
+        </li>
+      ))}
+    </ul>
+    <a className="btn dark" href={mapUrl} target="_blank" rel="noreferrer">
+      {t.mapLabel}
+    </a>
+  </div>
+</section>
 
         {/* GALLERY */}
-        <section id="gallery" className="band olive-band gallery" style={{ backgroundImage: `url(${TEX}/paper-olive.webp)` }}>
+        <section id="gallery" className="gallery">
+          <div className="gallery-wash" aria-hidden="true" />
           <h2 className="h2 gold reveal">{t.galleryTitle}</h2>
           <img src={`${KIT}/divider.svg`} alt="" className="divider reveal" aria-hidden="true" />
           <Gallery
