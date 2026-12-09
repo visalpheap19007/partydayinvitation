@@ -670,7 +670,7 @@ function Gallery({ items, onOpen, num, hint }) {
         {i > 0 && <img src={`${KIT}/divider.svg`} alt="" className="w-div reveal" aria-hidden="true" />}
         <h2 className="w-title reveal">
           <Flourish />
-          <span className="gold-deep" style={{fontSize:"18px"}}>{b.title}</span>
+          <span className="gold-deep" style={{fontSize:"15px"}}>{b.title}</span>
           <Flourish flip />
         </h2>
         <p className="w-body reveal">{b.body}</p>
