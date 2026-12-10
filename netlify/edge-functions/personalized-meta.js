@@ -81,8 +81,11 @@ export default async (request) => {
     url.origin + url.pathname
   );
 
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+
   return new Response(html, {
     status: response.status,
-    headers: response.headers,
+    headers,
   });
 };
