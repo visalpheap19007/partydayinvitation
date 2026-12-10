@@ -1610,3 +1610,11 @@ button {
   -webkit-mask-image:linear-gradient(transparent, #000 20%); mask-image:linear-gradient(transparent, #000 20%);
 }
 @media (max-width:760px){ .contact{ padding:64px 16px } }
+/* map viewer: always on top, with a big, easy-to-hit close button */
+.mapview{ position:fixed; inset:0; z-index:99999; }
+.mapview-close{
+  position:absolute; top:max(12px, env(safe-area-inset-top)); right:14px; z-index:5;
+  width:48px; height:48px; padding:0; display:grid; place-items:center;
+  border-radius:50%; background:rgba(0,0,0,.55); color:#fff; font-size:1.5rem; line-height:1;
+  cursor:pointer;
+}

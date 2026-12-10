@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 /**
  * Full-screen map viewer.
@@ -108,10 +109,12 @@ export default function MapViewer({ src, alt, hint, closeLabel, onClose }) {
     return () => { b.removeEventListener("wheel", wheel); window.removeEventListener("resize", resize); };
   }, []);
 
-  return (
+  return createPortal(
     <div className="mapview" role="dialog" aria-modal="true"
          onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <button type="button" className="mapview-close" aria-label={closeLabel} onClick={onClose}>✕</button>
+      <button type="button" className="mapview-close" aria-label={closeLabel}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onClose}>✕</button>
 
       <div className="mapview-stage" ref={box}
            onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
@@ -124,6 +127,7 @@ export default function MapViewer({ src, alt, hint, closeLabel, onClose }) {
         <button type="button" aria-label="Zoom in" onClick={() => zoomAt(tf.current.s * 1.6, 0, 0)}>+</button>
       </div>
       <p className="mapview-hint">{hint}</p>
-    </div>
+    </div>,
+    document.body
   );
 }
