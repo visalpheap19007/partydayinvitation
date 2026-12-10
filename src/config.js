@@ -117,7 +117,7 @@ export const content = {
     groomName: "អុិន សុនស៊ីថារក្ស",
     brideName: "ថន សារ៉ាវឌី",
     heroAlt: "គូស្វាមីភរិយា",
-    invite: "សូមគោរពអញ្ជើញចូលរួមពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ",
+    invite: "សូមគោរពអញ្ជើញចូលរួមពិធីកាត់ចំណងដៃរបស់យើងខ្ញុំ",
     // shown in the hero under eventPre
     dateLine: "ត្រូវនឹងថ្ងៃទី២៦ ខែធ្នូ ឆ្នាំ២០២៦ វេលាម៉ោង ៥:០០ នាទីល្ងាច",
     countdownTitle: "រាប់ថយក្រោយ",
@@ -180,7 +180,7 @@ export const content = {
     groomName: "En Sunsythareak",
     brideName: "Thorn Saravady",
     heroAlt: "The couple",
-    invite: "You are warmly invited to celebrate our wedding",
+    invite: "You are warmly invited to celebrate our PartyDay",
     dateLine: "Saturday, 26 December 2026 at 5:00 PM",
     countdownTitle: "Countdown",
     units: ["Days", "Hours", "Minutes", "Seconds"],
