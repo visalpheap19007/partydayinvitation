@@ -62,10 +62,9 @@ export default async (request) => {
 
   let html = await response.text();
 
-  const title = `សិរីសួស្តីអាពាហ៍ពិពាហ៍ · ${guestName}`;
+  const title = "សិរីសួស្តីពិធីកាត់ចំណងដៃ · អុិន សុនស៊ីថារក្ស & ថន សារ៉ាវឌី";
   const description =
-    `សូមគោរពអញ្ជើញ ${guestName} · You are warmly invited to our wedding.`;
-
+    `សូមគោរពអញ្ជើញ ${guestName} · You are warmly invited to our PartyDay.`;
   html = html.replace(
     /<title>[\s\S]*?<\/title>/i,
     `<title>${escapeHtml(title)}</title>`
