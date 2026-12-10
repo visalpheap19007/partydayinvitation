@@ -202,8 +202,8 @@ function Envelope({ onOpen, t, opening, guest, setGuest }) {
   };
   return (
     <div className={`envelope ${opening ? "opening" : ""}`}>
-      <div className="cv-emboss" aria-hidden="true" />
-      <div className="cv-dots" aria-hidden="true" />
+      <div className="env-bg env-top" aria-hidden="true" />
+      <div className="env-bg env-bottom" aria-hidden="true" />
 
       <form className="cv" onSubmit={submit}>
         <h2 className="cv-title cv-in" style={{ "--i": 0 }}>
