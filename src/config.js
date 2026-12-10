@@ -30,6 +30,8 @@ export const images = {
   words: "/img/words.jpg",
   cozy: "/img/cozy.jpg",
   pond: "/img/pond.jpg",
+  venueMap: "/img/venue-map.jpeg",
+  venueMapHd: "/img/venue-map.jpeg", 
   gallery: [
     "/img/g1.jpg",
     "/img/g2.jpg",
@@ -77,6 +79,17 @@ export const content = {
     openBtn: "បើកលិខិតអញ្ជើញ",
     musicOn: "បិទតន្ត្រី",
     musicOff: "បើកតន្ត្រី",
+    // km
+    mapZoom: "ចុចដើម្បីពង្រីក",
+    mapSave: "រក្សាទុកផែនទី",
+    mapClose: "បិទ",
+    mapPan: "ប្រើម្រាមដៃពីរពង្រីក ឬចុចពីរដង · អូសដើម្បីរំកិល",
+
+    // en
+    mapZoom: "Tap to enlarge",
+    mapSave: "Save map",
+    mapClose: "Close",
+    mapPan: "Pinch or double-tap to zoom · drag to move",
     hero: {
       groomParents: [
         { role: "លោក", name: "សុន ម៉ៅ" },

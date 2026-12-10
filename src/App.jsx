@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { WEDDING_DATE, images, contacts, mapUrl, content, music } from "./config.js";
-
+import MapViewer from "./MapViewer";
 const KIT = "/kit/elements";
 const TEX = "/kit/textures";
 
 import { Fragment } from "react";
+
 
 const Flourish = ({ flip }) => (
   <svg className="w-flo" viewBox="0 0 120 40" aria-hidden="true">
@@ -329,6 +330,7 @@ function Lightbox({ index, onClose, onPrev, onNext }) {
 }
 
 export default function App() {
+  const [mapOpen, setMapOpen] = useState(false);
   const [lang, setLang] = useState("km");
   const [loading, setLoading] = useState(true);
   const [stage, setStage] = useState("closed"); // closed -> opening -> open
@@ -343,6 +345,16 @@ const SPARKS = [
   [12, 82, 13, 1.4], [88, 80, 10, 0.6], [50, 8, 9, 2.4], [38, 44, 8, 1.2],
   [64, 40, 10, 2.8], [30, 90, 9, 0.9], [70, 92, 12, 2],
 ];
+useEffect(() => {
+  if (!mapOpen) return;
+  const onKey = (e) => e.key === "Escape" && setMapOpen(false);
+  window.addEventListener("keydown", onKey);
+  document.body.style.overflow = "hidden";
+  return () => {
+    window.removeEventListener("keydown", onKey);
+    document.body.style.overflow = "";
+  };
+}, [mapOpen]);
 //swipe gallery
 function Gallery({ items, onOpen, num, hint }) {
   const n = items.length;
@@ -683,16 +695,24 @@ function Gallery({ items, onOpen, num, hint }) {
 <section id="venue" className="venue">
   <div className="venue-wash" aria-hidden="true" />
 
-  <div
-    className="card paper venue-card reveal"
-    style={{ backgroundImage: `url(${TEX}/paper-cream.webp)` }}
-  >
+  <div className="card paper venue-card reveal" style={{ backgroundImage: `url(${TEX}/paper-cream.webp)` }}>
     <Corners />
     <img src={`${KIT}/crest.svg`} alt="" className="card-crest" aria-hidden="true" />
     <h2 className="h2">{t.venueTitle}</h2>
     <h3 className="venue-name">{t.venueName}</h3>
     <p className="venue-addr">{t.venueAddress}</p>
     <Divider />
+
+    <button type="button" className="venue-map" onClick={() => setMapOpen(true)} aria-label={t.mapZoom}>
+      <img src={images.venueMap} alt={t.venueTitle} loading="lazy" />
+      <span className="venue-map-tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M11 8v6M8 11h6" />
+        </svg>
+        {t.mapZoom}
+      </span>
+    </button>
+
     <ul className="schedule">
       {t.schedule.map((s, i) => (
         <li key={i}>
@@ -701,10 +721,22 @@ function Gallery({ items, onOpen, num, hint }) {
         </li>
       ))}
     </ul>
-    <a className="btn dark" href={mapUrl} target="_blank" rel="noreferrer">
-      {t.mapLabel}
-    </a>
+
+    <div className="venue-actions">
+      <a className="btn dark" href={mapUrl} target="_blank" rel="noreferrer">{t.mapLabel}</a>
+      <a className="btn dark" href={images.venueMap} download="venue-map.webp">{t.mapSave}</a>
+    </div>
   </div>
+
+{mapOpen && (
+  <MapViewer
+    src={images.venueMapHd}
+    alt={t.venueTitle}
+    hint={t.mapPan}
+    closeLabel={t.mapClose}
+    onClose={() => setMapOpen(false)}
+  />
+)}
 </section>
 
         {/* GALLERY */}
@@ -719,20 +751,14 @@ function Gallery({ items, onOpen, num, hint }) {
             hint={lang === "km" ? "អូសទៅឆ្វេង ឬស្តាំ" : "Swipe left or right"}
           />
         </section>
-
+        
         {/* CONTACT */}
-        <section className="band cream-band contact" style={{ backgroundImage: `url(${TEX}/paper-cream.webp)` }}>
+        <section className="contact">
           <h2 className="h2 reveal">{t.contactTitle}</h2>
           <div className="links reveal">
-            <a href={contacts.telegram} target="_blank" rel="noreferrer">
-              Telegram
-            </a>
-            <a href={contacts.messenger} target="_blank" rel="noreferrer">
-              Tel
-            </a>
-            <a href={contacts.facebook} target="_blank" rel="noreferrer">
-              Facebook
-            </a>
+            <a href={contacts.telegram} target="_blank" rel="noreferrer">Telegram</a>
+            <a href={contacts.messenger} target="_blank" rel="noreferrer">Tel</a>
+            <a href={contacts.facebook} target="_blank" rel="noreferrer">Facebook</a>
           </div>
           <img src={`${KIT}/wax-seal.svg`} alt="" className="foot-seal reveal" aria-hidden="true" />
           <p className="thanks reveal">{t.thanks}</p>

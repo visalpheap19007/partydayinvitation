@@ -438,6 +438,7 @@ button {
 
 /* Venue */
 /* ================= VENUE ================= */
+/* ================= VENUE: blush floral background + map card ================= */
 .venue{
   --bgw:100vw;
   position:relative; isolation:isolate; overflow:hidden;
@@ -445,8 +446,6 @@ button {
   padding:110px 24px;
   background:#fbf6f2;
 }
-
-/* blush floral background (3 slices: mid strip + top/bottom corners) */
 .venue-wash{
   position:absolute; inset:0; z-index:-3; pointer-events:none;
   background:#fbf6f2 url(/img/hero-bg-mid.webp) center top / 100% auto repeat-y;
@@ -465,13 +464,31 @@ button {
   -webkit-mask-image:linear-gradient(transparent, #000 20%); mask-image:linear-gradient(transparent, #000 20%);
 }
 
-/* card */
+/* card (wider now, to hold the map) */
 .venue-card{
-  width:min(560px,100%);
+  width:min(940px,100%);
   box-shadow:0 18px 44px rgba(150,70,70,.22), 0 0 0 1px rgba(201,162,79,.35);
 }
 .venue-name{ font-size:1.45rem; font-weight:500 }
-.venue-addr{ color:var(--ink-soft) }
+.venue-addr{ color:var(--ink-soft); max-width:34em; margin:0 auto }
+
+/* map: gold double frame, tap to enlarge */
+.venue-map{
+  position:relative; display:block; width:calc(100% - 12px); margin:26px auto 30px; padding:8px;
+  background:#faf3e2; cursor:zoom-in; border:0;
+  box-shadow:0 0 0 1px rgba(201,162,79,.95), 0 0 0 5px #f6efdc, 0 0 0 6px rgba(201,162,79,.55),
+             0 16px 34px rgba(120,84,20,.22);
+  transition:transform .35s ease, box-shadow .35s ease;
+}
+.venue-map:hover{ transform:translateY(-2px) }
+.venue-map img{ display:block; width:100%; height:auto }
+.venue-map-tip{
+  position:absolute; right:16px; bottom:16px; display:inline-flex; align-items:center; gap:.45em;
+  padding:.45em 1em; border-radius:999px; font-size:.8rem; line-height:1.6; color:#3a2a08;
+  background:linear-gradient(135deg,#f4e1a0,#c9a24f 60%,#a97a2c);
+  box-shadow:0 6px 14px rgba(120,84,20,.35), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.venue-map-tip svg{ width:15px; height:15px }
 
 /* schedule */
 .schedule{ list-style:none; margin-bottom:1.8rem }
@@ -479,30 +496,35 @@ button {
 .schedule b{ color:var(--gold-deep); min-width:70px; text-align:right; font-weight:500 }
 .schedule span{ min-width:190px; text-align:left }
 
-@media (max-width:760px){
-  .venue{ padding:72px 16px }
-  .schedule span{ min-width:0 }
+.venue-actions{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap }
+
+/* full-screen map viewer: whole map first, then pinch / drag / double-tap */
+.mapview{
+  position:fixed; inset:0; z-index:210; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; padding:56px 0 14px; background:rgba(20,12,4,.94); color:#f6efdc; animation:mvIn .35s ease both;
 }
-.schedule {
-  list-style: none;
-  margin-bottom: 1.8rem;
+@keyframes mvIn{ from{ opacity:0 } }
+.mapview-stage{
+  flex:1 1 auto; min-height:0; width:min(100vw,1500px);
+  display:grid; place-items:center; overflow:hidden;
+  touch-action:none;                  /* we handle pinch / drag ourselves */
+  cursor:grab; user-select:none; -webkit-user-select:none;
 }
-.schedule li {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  padding: 6px 0;
+.mapview-stage:active{ cursor:grabbing }
+.mapview-stage img{
+  display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain;
+  background:#faf3e2; box-shadow:0 0 0 1px #c9a24f, 0 14px 40px rgba(0,0,0,.5);
+  transform-origin:center; will-change:transform; -webkit-user-drag:none; pointer-events:none;
 }
-.schedule b {
-  color: var(--gold-deep);
-  min-width: 70px;
-  text-align: right;
-  font-weight: 500;
+.mapview-bar{ display:flex; gap:10px }
+.mapview-bar button{
+  border:0; cursor:pointer;
+  width:44px; height:44px; border-radius:50%; font-size:1.4rem; line-height:1; color:#3a2a08;
+  background:linear-gradient(145deg,#f4e1a0,#b98f3e); box-shadow:0 6px 16px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.35);
 }
-.schedule span {
-  min-width: 190px;
-  text-align: left;
-}
+.mapview-hint{ margin:0; font-size:.85rem; opacity:.85; letter-spacing:.05em; text-align:center; padding:0 16px }
+.mapview-close{ background:none; border:0; position:absolute; top:12px; right:16px; font-size:1.7rem; line-height:1; padding:8px 12px; color:#f6efdc; z-index:2 }
+@media (prefers-reduced-motion:reduce){ .mapview{ animation:none } }
 
 /* Gallery */
 .grid {
@@ -1566,3 +1588,25 @@ button {
   box-shadow:0 18px 44px rgba(150,70,70,.22), 0 0 0 1px rgba(201,162,79,.35);
 }
 @media (max-width:760px){ .invite-sec{ padding:64px 16px } }
+/* ================= CONTACT: blush floral corners (top + bottom images) on a solid blush colour ================= */
+.contact{
+  --bgw:100vw;
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:96px 24px;                       /* same as the old .band */
+  background:#fbf6f2;                      /* solid colour between the two corner images */
+  color:var(--ink);
+}
+.contact::before, .contact::after{
+  content:""; position:absolute; left:0; right:0; z-index:-1; pointer-events:none;
+  height:min(calc(var(--bgw) * .5337), 46%);
+  background-size:100% auto; background-repeat:no-repeat;
+}
+.contact::before{
+  top:0; background-image:url(/img/hero-bg-top.webp); background-position:center top;
+  -webkit-mask-image:linear-gradient(#000 80%, transparent); mask-image:linear-gradient(#000 80%, transparent);
+}
+.contact::after{
+  bottom:0; background-image:url(/img/hero-bg-bottom.webp); background-position:center bottom;
+  -webkit-mask-image:linear-gradient(transparent, #000 20%); mask-image:linear-gradient(transparent, #000 20%);
+}
+@media (max-width:760px){ .contact{ padding:64px 16px } }
