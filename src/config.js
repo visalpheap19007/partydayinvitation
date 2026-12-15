@@ -25,7 +25,7 @@ export const kit = {
 };
 
 export const images = {
-  cover: "/img/cover.jpg",
+  cover: "/img/cover.webp",
   hero: "/img/hero.jpg",
   words: "/img/words.jpg",
   cozy: "/img/cozy.jpg",
@@ -33,14 +33,11 @@ export const images = {
   venueMap: "/img/venue-map.jpeg",
   venueMapHd: "/img/venue-map.jpeg", 
   gallery: [
-    "/img/g1.jpg",
-    "/img/g2.jpg",
+    "/img/g1.webp",
+    "/img/g2.webp",
     "/img/g3.jpg",
-    "/img/g4.jpg",
+    "/img/g4.webp",
     "/img/g5.jpg",
-    "/img/cozy.jpg",
-    "/img/words.jpg",
-    "/img/hero.jpg",
   ],
 };
 

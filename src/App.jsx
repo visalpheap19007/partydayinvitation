@@ -615,7 +615,7 @@ function Gallery({ items, onOpen, num, hint }) {
         <b className="gold-deep " >{t.groomName}</b>
       </div>
       <div className="mono">
-        <img src={`${KIT}/couple.png`} alt="" aria-hidden="true" />
+        <img src={`${KIT}/couple.webp`} alt="" aria-hidden="true" />
       </div>
       <div className="hh-side">
         <span>{t.hero.brideLabel}</span>
